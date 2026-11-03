@@ -1,0 +1,991 @@
+
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>2026-11 月度銷售報表</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Microsoft JhengHei', Arial, sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(255,244,235,0.9), transparent 22%),
+                linear-gradient(180deg, #fffaf5 0%, #f7f8fb 55%, #f4f7fb 100%);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+        }
+
+        
+:root {
+    --bg: #f6f8fb;
+    --bg-soft: #fffaf5;
+    --card: rgba(255,255,255,0.96);
+    --card-border: rgba(222, 226, 235, 0.9);
+    --text: #243041;
+    --muted: #6b7280;
+    --muted-2: #94a3b8;
+    --brand: #c45d1b;
+    --brand-dark: #9f4715;
+    --brand-soft: #fff3ea;
+    --line: #e8edf3;
+    --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 18px 44px rgba(15, 23, 42, 0.10);
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+}
+
+header {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.18), transparent 30%),
+        radial-gradient(circle at top right, rgba(255,255,255,0.16), transparent 28%),
+        linear-gradient(135deg, #b85317 0%, #d97528 52%, #eea45d 100%);
+    color: white;
+    text-align: center;
+    padding: 22px 16px 18px 16px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.10);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+}
+
+header h2 {
+    margin: 6px 0 0 0;
+    font-weight: 400;
+    line-height: 1.25;
+    opacity: 0.98;
+}
+
+.header-logo-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.header-logo-badge {
+    background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,248,242,0.98));
+    padding: 10px 12px;
+    border-radius: 18px;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+    border: 1px solid rgba(255,255,255,0.45);
+    backdrop-filter: blur(6px);
+}
+
+.header-logo {
+    max-width: 110px;
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.last-updated {
+    display: inline-block;
+    margin: 12px 0 0 0;
+    padding: 6px 12px;
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.96);
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 999px;
+}
+
+
+        main {
+            max-width: 1320px;
+            margin: 26px auto;
+            padding: 0 16px 42px 16px;
+        }
+
+        .top-nav {
+            margin-bottom: 20px;
+        }
+
+        .top-nav a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.92);
+            color: var(--brand);
+            text-decoration: none;
+            padding: 11px 16px;
+            border-radius: 999px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(196, 93, 27, 0.10);
+            font-weight: 700;
+            transition: all 0.18s ease;
+        }
+
+        .top-nav a:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+            background: #fff;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            padding: 24px;
+            margin-bottom: 24px;
+            overflow: hidden;
+            backdrop-filter: blur(6px);
+        }
+
+        .card h2 {
+            margin: 0 0 18px 0;
+            color: var(--text);
+            font-size: 1.32rem;
+            font-weight: 800;
+            letter-spacing: 0.01em;
+            position: relative;
+            padding-left: 14px;
+        }
+
+        .card h2::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 4px;
+            width: 5px;
+            height: calc(100% - 8px);
+            border-radius: 999px;
+            background: linear-gradient(180deg, var(--brand), #f0a35d);
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .summary-box {
+            position: relative;
+            background: linear-gradient(180deg, #ffffff 0%, #fff8f3 100%);
+            border: 1px solid rgba(196, 93, 27, 0.10);
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 6px 20px rgba(15,23,42,0.05);
+            overflow: hidden;
+        }
+
+        .summary-box::after {
+            content: "";
+            position: absolute;
+            right: -18px;
+            top: -18px;
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(196,93,27,0.10), transparent 70%);
+        }
+
+        .summary-box h3 {
+            margin: 0 0 8px 0;
+            font-size: 0.92rem;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .summary-box p {
+            margin: 0;
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: #1f2937;
+            letter-spacing: -0.02em;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .chart-card {
+            position: relative;
+            height: 360px;
+            background: linear-gradient(180deg, #ffffff 0%, #fbfcfe 100%);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 12px;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
+        }
+
+        .table-shell {
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            background: rgba(255,255,255,0.92);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+            overflow: hidden;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .report-table {
+            width: 100%;
+            min-width: 760px;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .report-table thead th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background: linear-gradient(180deg, #d26a24 0%, #bf5818 100%);
+            color: white;
+            text-align: center;
+            font-weight: 700;
+            padding: 13px 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.16);
+            white-space: nowrap;
+        }
+
+        .report-table thead th:first-child {
+            border-top-left-radius: 14px;
+        }
+
+        .report-table thead th:last-child {
+            border-top-right-radius: 14px;
+        }
+
+        .report-table tbody td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--line);
+            white-space: nowrap;
+            text-align: right;
+            color: #334155;
+            background: rgba(255,255,255,0.92);
+            transition: background 0.15s ease;
+        }
+
+        .report-table tbody tr:nth-child(even) td {
+            background: #fbfcfd;
+        }
+
+        .report-table tbody tr:hover td {
+            background: #fff7f1;
+        }
+
+        .report-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .report-table td:first-child,
+        .report-table td:nth-child(2),
+        .report-table td:nth-child(3) {
+            text-align: left;
+        }
+
+        ul.insight-list {
+            margin: 0;
+            padding-left: 20px;
+            line-height: 1.95;
+            color: #334155;
+        }
+
+        ul.insight-list li::marker {
+            color: var(--brand);
+        }
+
+        .note {
+            color: var(--muted);
+            margin: 0;
+        }
+
+        footer {
+            text-align: center;
+            color: #8a94a6;
+            font-size: 0.9rem;
+            padding: 20px 0 40px 0;
+        }
+
+        @media (max-width: 900px) {
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+            .chart-card {
+                height: 320px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            main {
+                margin: 16px auto;
+                padding: 0 12px 28px 12px;
+            }
+
+            .card {
+                padding: 16px;
+                border-radius: 16px;
+                margin-bottom: 16px;
+            }
+
+            .card h2 {
+                font-size: 1.14rem;
+                margin-bottom: 14px;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-box {
+                padding: 16px;
+                border-radius: 16px;
+            }
+
+            .summary-box p {
+                font-size: 1.3rem;
+            }
+
+            .chart-card {
+                height: 280px;
+                border-radius: 16px;
+            }
+
+            .table-shell {
+                border-radius: 16px;
+            }
+
+            .report-table {
+                min-width: 720px;
+                font-size: 0.9rem;
+            }
+
+            .report-table thead th,
+            .report-table tbody td {
+                padding: 10px 11px;
+            }
+        }
+
+        
+@media (max-width: 768px) {
+    header {
+        padding: 18px 12px 14px 12px;
+    }
+    header h1 {
+        font-size: 1.5rem;
+    }
+    header h2 {
+        font-size: 1.02rem;
+    }
+    .header-logo-wrap {
+        margin-bottom: 6px;
+    }
+    .header-logo-badge {
+        padding: 8px 10px;
+        border-radius: 14px;
+    }
+    .header-logo {
+        max-width: 82px;
+    }
+    .last-updated {
+        font-size: 0.78rem;
+        margin-top: 8px;
+        padding: 5px 10px;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-logo-wrap">
+            <div class="header-logo-badge">
+                <img src="logo.png" alt="PAWFECT Logo" class="header-logo">
+            </div>
+        </div>
+        <h1>毛添加有限公司</h1>
+        <h2>PAWFECT PET LIMITED</h2>
+        <h2>2026-11 月度銷售報表</h2>
+        <p class="last-updated">Last updated: 2026-11-03 19:18</p>
+    </header>
+
+    <main>
+        <div class="top-nav">
+            <a href="index.html">← 返回月報首頁</a>
+        </div>
+
+        <section class="card">
+            <h2>月度摘要</h2>
+            <div class="summary-grid">
+                <div class="summary-box">
+                    <h3>本月總銷售額</h3>
+                    <p>HKD 632.00</p>
+                </div>
+                <div class="summary-box">
+                    <h3>總單數</h3>
+                    <p>5</p>
+                </div>
+                <div class="summary-box">
+                    <h3>平均每單金額</h3>
+                    <p>HKD 126.40</p>
+                </div>
+                <div class="summary-box">
+                    <h3>平均每日營業額</h3>
+                    <p>HKD 632.00</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>重點分析</h2>
+            <ul class="insight-list">
+                <li>最高營業額日期：2026-11-01（HKD 632.00）</li><li>平均每日營業額：HKD 632.00</li><li>平均每單金額：HKD 126.40</li><li>數量最多商品：凍乾無激素雞柳粒（1 件）</li><li>銷售額最高商品：凍乾鵪鶉胸粒 80g（HKD 220.00）</li><li>數量最多分類：鵪鶉（2 件）</li><li>銷售額最高分類：鵪鶉（HKD 345.00）</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>每日營業額圖表</h2>
+            
+    <div class="chart-card">
+        <canvas id="dailyChart_2026_11"></canvas>
+    </div>
+    <script>
+        new Chart(document.getElementById('dailyChart_2026_11'), {
+            type: 'bar',
+            data: {
+                labels: ["2026-11-01"],
+                datasets: [{
+                    label: "每日營業額",
+                    data: [632.0],
+                    backgroundColor: '#c45d1b',
+                    borderRadius: 8,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        labels: {
+                            boxWidth: 12,
+                            usePointStyle: true,
+                            pointStyle: 'rectRounded'
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            maxRotation: 45,
+                            minRotation: 0,
+                            color: '#5b6575'
+                        }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(148, 163, 184, 0.18)'
+                        },
+                        ticks: {
+                            color: '#5b6575'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+    
+        </section>
+
+        <section class="card">
+            <h2>商品圖表分析</h2>
+            <div class="two-col">
+                <div>
+    <div class="chart-card">
+        <canvas id="productQtyChart_2026_11"></canvas>
+    </div>
+    <script>
+        new Chart(document.getElementById('productQtyChart_2026_11'), {
+            type: 'bar',
+            data: {
+                labels: ["凍乾無激素雞柳粒", "凍乾牛前柳", "凍乾魷魚", "凍乾鵪鶉胸粒 80g", "南非鱷魚手L", "鵪鶉髀"],
+                datasets: [{
+                    label: "商品銷量 Top 10",
+                    data: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+                    backgroundColor: '#3b82f6',
+                    borderRadius: 8,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        labels: {
+                            boxWidth: 12,
+                            usePointStyle: true,
+                            pointStyle: 'rectRounded'
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            maxRotation: 45,
+                            minRotation: 0,
+                            color: '#5b6575'
+                        }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(148, 163, 184, 0.18)'
+                        },
+                        ticks: {
+                            color: '#5b6575'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+    </div>
+                <div>
+    <div class="chart-card">
+        <canvas id="productSalesChart_2026_11"></canvas>
+    </div>
+    <script>
+        new Chart(document.getElementById('productSalesChart_2026_11'), {
+            type: 'bar',
+            data: {
+                labels: ["凍乾鵪鶉胸粒 80g", "凍乾魷魚", "凍乾牛前柳", "鵪鶉髀", "南非鱷魚手L", "凍乾無激素雞柳粒"],
+                datasets: [{
+                    label: "商品銷售額 Top 10",
+                    data: [220.0, 160.0, 126.0, 125.0, 98.0, 86.0],
+                    backgroundColor: '#10b981',
+                    borderRadius: 8,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        labels: {
+                            boxWidth: 12,
+                            usePointStyle: true,
+                            pointStyle: 'rectRounded'
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            maxRotation: 45,
+                            minRotation: 0,
+                            color: '#5b6575'
+                        }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(148, 163, 184, 0.18)'
+                        },
+                        ticks: {
+                            color: '#5b6575'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+    </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>分類圖表分析</h2>
+            <div class="two-col">
+                <div>
+    <div class="chart-card">
+        <canvas id="categoryQtyChart_2026_11"></canvas>
+    </div>
+    <script>
+        new Chart(document.getElementById('categoryQtyChart_2026_11'), {
+            type: 'bar',
+            data: {
+                labels: ["鵪鶉", "牛", "甲殼類", "雞", "鱷魚"],
+                datasets: [{
+                    label: "分類銷量排行",
+                    data: [2.0, 1.0, 1.0, 1.0, 1.0],
+                    backgroundColor: '#8b5cf6',
+                    borderRadius: 8,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        labels: {
+                            boxWidth: 12,
+                            usePointStyle: true,
+                            pointStyle: 'rectRounded'
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            maxRotation: 45,
+                            minRotation: 0,
+                            color: '#5b6575'
+                        }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(148, 163, 184, 0.18)'
+                        },
+                        ticks: {
+                            color: '#5b6575'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+    </div>
+                <div>
+    <div class="chart-card">
+        <canvas id="categorySalesChart_2026_11"></canvas>
+    </div>
+    <script>
+        new Chart(document.getElementById('categorySalesChart_2026_11'), {
+            type: 'bar',
+            data: {
+                labels: ["鵪鶉", "甲殼類", "牛", "鱷魚", "雞"],
+                datasets: [{
+                    label: "分類銷售額排行",
+                    data: [345.0, 160.0, 126.0, 98.0, 86.0],
+                    backgroundColor: '#ef4444',
+                    borderRadius: 8,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        labels: {
+                            boxWidth: 12,
+                            usePointStyle: true,
+                            pointStyle: 'rectRounded'
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            maxRotation: 45,
+                            minRotation: 0,
+                            color: '#5b6575'
+                        }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(148, 163, 184, 0.18)'
+                        },
+                        ticks: {
+                            color: '#5b6575'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+    </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>每日營業額</h2>
+            <div class="table-shell"><div class="table-wrap"><table class="dataframe report-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Date</th>
+      <th>Orders</th>
+      <th>Daily Total</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2026-11-01</td>
+      <td>5</td>
+      <td>632.00</td>
+    </tr>
+  </tbody>
+</table></div></div>
+        </section>
+
+        <section class="card">
+            <h2>商品銷量排行（按數量）</h2>
+            <div class="table-shell"><div class="table-wrap"><table class="dataframe report-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Product</th>
+      <th>Qty Sold</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>凍乾無激素雞柳粒</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>凍乾牛前柳</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>凍乾魷魚</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>凍乾鵪鶉胸粒 80g</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>南非鱷魚手L</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>鵪鶉髀</td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table></div></div>
+        </section>
+
+        <section class="card">
+            <h2>商品銷售排行（按銷售額）</h2>
+            <div class="table-shell"><div class="table-wrap"><table class="dataframe report-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Product</th>
+      <th>Sales Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>凍乾鵪鶉胸粒 80g</td>
+      <td>220.00</td>
+    </tr>
+    <tr>
+      <td>凍乾魷魚</td>
+      <td>160.00</td>
+    </tr>
+    <tr>
+      <td>凍乾牛前柳</td>
+      <td>126.00</td>
+    </tr>
+    <tr>
+      <td>鵪鶉髀</td>
+      <td>125.00</td>
+    </tr>
+    <tr>
+      <td>南非鱷魚手L</td>
+      <td>98.00</td>
+    </tr>
+    <tr>
+      <td>凍乾無激素雞柳粒</td>
+      <td>86.00</td>
+    </tr>
+  </tbody>
+</table></div></div>
+        </section>
+
+        <section class="card">
+            <h2>分類排行（按數量）</h2>
+            <div class="table-shell"><div class="table-wrap"><table class="dataframe report-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Category</th>
+      <th>Qty Sold</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>鵪鶉</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>牛</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>甲殼類</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>雞</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>鱷魚</td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table></div></div>
+        </section>
+
+        <section class="card">
+            <h2>分類排行（按銷售額）</h2>
+            <div class="table-shell"><div class="table-wrap"><table class="dataframe report-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Category</th>
+      <th>Sales Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>鵪鶉</td>
+      <td>345.00</td>
+    </tr>
+    <tr>
+      <td>甲殼類</td>
+      <td>160.00</td>
+    </tr>
+    <tr>
+      <td>牛</td>
+      <td>126.00</td>
+    </tr>
+    <tr>
+      <td>鱷魚</td>
+      <td>98.00</td>
+    </tr>
+    <tr>
+      <td>雞</td>
+      <td>86.00</td>
+    </tr>
+  </tbody>
+</table></div></div>
+        </section>
+
+        <section class="card">
+            <h2>商品完整明細</h2>
+            <div class="table-shell"><div class="table-wrap"><table class="dataframe report-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Item ID</th>
+      <th>Product</th>
+      <th>Category</th>
+      <th>Unit Price</th>
+      <th>Qty Sold</th>
+      <th>Sales Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>b1_2</td>
+      <td>凍乾鵪鶉胸粒 80g</td>
+      <td>鵪鶉</td>
+      <td>220.00</td>
+      <td>1</td>
+      <td>220.00</td>
+    </tr>
+    <tr>
+      <td>s8</td>
+      <td>凍乾魷魚</td>
+      <td>甲殼類</td>
+      <td>160.00</td>
+      <td>1</td>
+      <td>160.00</td>
+    </tr>
+    <tr>
+      <td>cow2</td>
+      <td>凍乾牛前柳</td>
+      <td>牛</td>
+      <td>126.00</td>
+      <td>1</td>
+      <td>126.00</td>
+    </tr>
+    <tr>
+      <td>b1_1</td>
+      <td>鵪鶉髀</td>
+      <td>鵪鶉</td>
+      <td>125.00</td>
+      <td>1</td>
+      <td>125.00</td>
+    </tr>
+    <tr>
+      <td>b5</td>
+      <td>南非鱷魚手L</td>
+      <td>鱷魚</td>
+      <td>98.00</td>
+      <td>1</td>
+      <td>98.00</td>
+    </tr>
+    <tr>
+      <td>c1</td>
+      <td>凍乾無激素雞柳粒</td>
+      <td>雞</td>
+      <td>86.00</td>
+      <td>1</td>
+      <td>86.00</td>
+    </tr>
+  </tbody>
+</table></div></div>
+        </section>
+
+        <section class="card">
+            <h2>異常或略過檔案</h2>
+            <p class="note">沒有資料。</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 毛添加有限公司 PAWFECT PET LIMITED — 月度銷售報表</p>
+    </footer>
+</body>
+</html>
