@@ -420,7 +420,7 @@ header h2 {
         <h1>毛添加有限公司</h1>
         <h2>PAWFECT PET LIMITED</h2>
         <h2>2027-01 月度銷售報表</h2>
-        <p class="last-updated">Last updated: 2027-01-01 20:11</p>
+        <p class="last-updated">Last updated: 2027-01-02 19:55</p>
     </header>
 
     <main>
@@ -433,19 +433,19 @@ header h2 {
             <div class="summary-grid">
                 <div class="summary-box">
                     <h3>本月總銷售額</h3>
-                    <p>HKD 1,009.00</p>
+                    <p>HKD 2,725.00</p>
                 </div>
                 <div class="summary-box">
                     <h3>總單數</h3>
-                    <p>5</p>
+                    <p>14</p>
                 </div>
                 <div class="summary-box">
                     <h3>平均每單金額</h3>
-                    <p>HKD 201.80</p>
+                    <p>HKD 194.64</p>
                 </div>
                 <div class="summary-box">
                     <h3>平均每日營業額</h3>
-                    <p>HKD 1,009.00</p>
+                    <p>HKD 1,362.50</p>
                 </div>
             </div>
         </section>
@@ -453,7 +453,7 @@ header h2 {
         <section class="card">
             <h2>重點分析</h2>
             <ul class="insight-list">
-                <li>最高營業額日期：2027-01-01（HKD 1,009.00）</li><li>平均每日營業額：HKD 1,009.00</li><li>平均每單金額：HKD 201.80</li><li>數量最多商品：凍乾無激素雞柳粒（1 件）</li><li>銷售額最高商品：泰國鱷魚肉粒（HKD 200.00）</li><li>數量最多分類：牛（2 件）</li><li>銷售額最高分類：牛（HKD 286.00）</li>
+                <li>最高營業額日期：2027-01-02（HKD 1,716.00）</li><li>平均每日營業額：HKD 1,362.50</li><li>平均每單金額：HKD 194.64</li><li>數量最多商品：凍乾袋鼠肉（3 件）</li><li>銷售額最高商品：凍乾袋鼠肉（HKD 468.00）</li><li>數量最多分類：甲殼類（5 件）</li><li>銷售額最高分類：甲殼類（HKD 760.00）</li>
             </ul>
         </section>
 
@@ -467,10 +467,10 @@ header h2 {
         new Chart(document.getElementById('dailyChart_2027_01'), {
             type: 'bar',
             data: {
-                labels: ["2027-01-01"],
+                labels: ["2027-01-01", "2027-01-02"],
                 datasets: [{
                     label: "每日營業額",
-                    data: [1009.0],
+                    data: [1009.0, 1716.0],
                     backgroundColor: '#c45d1b',
                     borderRadius: 8,
                     borderSkipped: false
@@ -527,10 +527,10 @@ header h2 {
         new Chart(document.getElementById('productQtyChart_2027_01'), {
             type: 'bar',
             data: {
-                labels: ["凍乾無激素雞柳粒", "凍乾雞心", "凍乾鴨胸", "凍乾鹿肉", "南非鱷魚手M", "泰國鱷魚肉粒", "牛JJ中根100g", "牛JJ小根60g"],
+                labels: ["凍乾袋鼠肉", "日本熟帆立貝10 PC", "凍乾鴨胸", "牛JJ小根60g", "凍乾豬片", "凍乾紅蝦", "凍乾魷魚", "凍乾雞心", "凍乾無激素雞柳粒", "凍乾鵪鶉胸粒 80g"],
                 datasets: [{
                     label: "商品銷量 Top 10",
-                    data: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+                    data: [3.0, 3.0, 2.0, 2.0, 2.0, 1.0, 1.0, 1.0, 1.0, 1.0],
                     backgroundColor: '#3b82f6',
                     borderRadius: 8,
                     borderSkipped: false
@@ -582,10 +582,10 @@ header h2 {
         new Chart(document.getElementById('productSalesChart_2027_01'), {
             type: 'bar',
             data: {
-                labels: ["泰國鱷魚肉粒", "凍乾鴨胸", "牛JJ中根100g", "凍乾鹿肉", "牛JJ小根60g", "凍乾雞心", "凍乾無激素雞柳粒", "南非鱷魚手M"],
+                labels: ["凍乾袋鼠肉", "日本熟帆立貝10 PC", "凍乾鴨胸", "牛JJ小根60g", "凍乾鵪鶉胸粒 80g", "凍乾紅蝦", "泰國鱷魚肉粒", "凍乾豬片", "凍乾魷魚", "牛JJ中根100g"],
                 datasets: [{
                     label: "商品銷售額 Top 10",
-                    data: [200.0, 176.0, 158.0, 150.0, 128.0, 108.0, 86.0, 83.0],
+                    data: [468.0, 390.0, 352.0, 256.0, 220.0, 210.0, 200.0, 196.0, 160.0, 158.0],
                     backgroundColor: '#10b981',
                     borderRadius: 8,
                     borderSkipped: false
@@ -643,10 +643,10 @@ header h2 {
         new Chart(document.getElementById('categoryQtyChart_2027_01'), {
             type: 'bar',
             data: {
-                labels: ["牛", "雞", "鱷魚", "鴨", "鹿"],
+                labels: ["甲殼類", "牛", "袋鼠", "豬", "雞", "鱷魚", "鴨", "鵪鶉", "鹿"],
                 datasets: [{
                     label: "分類銷量排行",
-                    data: [2.0, 2.0, 2.0, 1.0, 1.0],
+                    data: [5.0, 3.0, 3.0, 2.0, 2.0, 2.0, 2.0, 1.0, 1.0],
                     backgroundColor: '#8b5cf6',
                     borderRadius: 8,
                     borderSkipped: false
@@ -698,10 +698,10 @@ header h2 {
         new Chart(document.getElementById('categorySalesChart_2027_01'), {
             type: 'bar',
             data: {
-                labels: ["牛", "鱷魚", "雞", "鴨", "鹿"],
+                labels: ["甲殼類", "袋鼠", "牛", "鴨", "鱷魚", "鵪鶉", "豬", "雞", "鹿"],
                 datasets: [{
                     label: "分類銷售額排行",
-                    data: [286.0, 283.0, 194.0, 176.0, 150.0],
+                    data: [760.0, 468.0, 414.0, 352.0, 283.0, 220.0, 196.0, 194.0, 150.0],
                     backgroundColor: '#ef4444',
                     borderRadius: 8,
                     borderSkipped: false
@@ -764,6 +764,11 @@ header h2 {
       <td>5</td>
       <td>1,009.00</td>
     </tr>
+    <tr>
+      <td>2027-01-02</td>
+      <td>9</td>
+      <td>1,716.00</td>
+    </tr>
   </tbody>
 </table></div></div>
         </section>
@@ -779,7 +784,31 @@ header h2 {
   </thead>
   <tbody>
     <tr>
-      <td>凍乾無激素雞柳粒</td>
+      <td>凍乾袋鼠肉</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>日本熟帆立貝10 PC</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>凍乾鴨胸</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>牛JJ小根60g</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>凍乾豬片</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>凍乾紅蝦</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>凍乾魷魚</td>
       <td>1</td>
     </tr>
     <tr>
@@ -787,15 +816,19 @@ header h2 {
       <td>1</td>
     </tr>
     <tr>
-      <td>凍乾鴨胸</td>
+      <td>凍乾無激素雞柳粒</td>
       <td>1</td>
     </tr>
     <tr>
-      <td>凍乾鹿肉</td>
+      <td>凍乾鵪鶉胸粒 80g</td>
       <td>1</td>
     </tr>
     <tr>
       <td>南非鱷魚手M</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>凍乾鹿肉</td>
       <td>1</td>
     </tr>
     <tr>
@@ -804,10 +837,6 @@ header h2 {
     </tr>
     <tr>
       <td>牛JJ中根100g</td>
-      <td>1</td>
-    </tr>
-    <tr>
-      <td>牛JJ小根60g</td>
       <td>1</td>
     </tr>
   </tbody>
@@ -825,12 +854,40 @@ header h2 {
   </thead>
   <tbody>
     <tr>
+      <td>凍乾袋鼠肉</td>
+      <td>468.00</td>
+    </tr>
+    <tr>
+      <td>日本熟帆立貝10 PC</td>
+      <td>390.00</td>
+    </tr>
+    <tr>
+      <td>凍乾鴨胸</td>
+      <td>352.00</td>
+    </tr>
+    <tr>
+      <td>牛JJ小根60g</td>
+      <td>256.00</td>
+    </tr>
+    <tr>
+      <td>凍乾鵪鶉胸粒 80g</td>
+      <td>220.00</td>
+    </tr>
+    <tr>
+      <td>凍乾紅蝦</td>
+      <td>210.00</td>
+    </tr>
+    <tr>
       <td>泰國鱷魚肉粒</td>
       <td>200.00</td>
     </tr>
     <tr>
-      <td>凍乾鴨胸</td>
-      <td>176.00</td>
+      <td>凍乾豬片</td>
+      <td>196.00</td>
+    </tr>
+    <tr>
+      <td>凍乾魷魚</td>
+      <td>160.00</td>
     </tr>
     <tr>
       <td>牛JJ中根100g</td>
@@ -839,10 +896,6 @@ header h2 {
     <tr>
       <td>凍乾鹿肉</td>
       <td>150.00</td>
-    </tr>
-    <tr>
-      <td>牛JJ小根60g</td>
-      <td>128.00</td>
     </tr>
     <tr>
       <td>凍乾雞心</td>
@@ -871,7 +924,19 @@ header h2 {
   </thead>
   <tbody>
     <tr>
+      <td>甲殼類</td>
+      <td>5</td>
+    </tr>
+    <tr>
       <td>牛</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>袋鼠</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>豬</td>
       <td>2</td>
     </tr>
     <tr>
@@ -884,6 +949,10 @@ header h2 {
     </tr>
     <tr>
       <td>鴨</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>鵪鶉</td>
       <td>1</td>
     </tr>
     <tr>
@@ -905,20 +974,36 @@ header h2 {
   </thead>
   <tbody>
     <tr>
+      <td>甲殼類</td>
+      <td>760.00</td>
+    </tr>
+    <tr>
+      <td>袋鼠</td>
+      <td>468.00</td>
+    </tr>
+    <tr>
       <td>牛</td>
-      <td>286.00</td>
+      <td>414.00</td>
+    </tr>
+    <tr>
+      <td>鴨</td>
+      <td>352.00</td>
     </tr>
     <tr>
       <td>鱷魚</td>
       <td>283.00</td>
     </tr>
     <tr>
-      <td>雞</td>
-      <td>194.00</td>
+      <td>鵪鶉</td>
+      <td>220.00</td>
     </tr>
     <tr>
-      <td>鴨</td>
-      <td>176.00</td>
+      <td>豬</td>
+      <td>196.00</td>
+    </tr>
+    <tr>
+      <td>雞</td>
+      <td>194.00</td>
     </tr>
     <tr>
       <td>鹿</td>
@@ -943,6 +1028,54 @@ header h2 {
   </thead>
   <tbody>
     <tr>
+      <td>o2</td>
+      <td>凍乾袋鼠肉</td>
+      <td>袋鼠</td>
+      <td>156.00</td>
+      <td>3</td>
+      <td>468.00</td>
+    </tr>
+    <tr>
+      <td>s15</td>
+      <td>日本熟帆立貝10 PC</td>
+      <td>甲殼類</td>
+      <td>130.00</td>
+      <td>3</td>
+      <td>390.00</td>
+    </tr>
+    <tr>
+      <td>o1</td>
+      <td>凍乾鴨胸</td>
+      <td>鴨</td>
+      <td>176.00</td>
+      <td>2</td>
+      <td>352.00</td>
+    </tr>
+    <tr>
+      <td>cow5</td>
+      <td>牛JJ小根60g</td>
+      <td>牛</td>
+      <td>128.00</td>
+      <td>2</td>
+      <td>256.00</td>
+    </tr>
+    <tr>
+      <td>b1_2</td>
+      <td>凍乾鵪鶉胸粒 80g</td>
+      <td>鵪鶉</td>
+      <td>220.00</td>
+      <td>1</td>
+      <td>220.00</td>
+    </tr>
+    <tr>
+      <td>s7</td>
+      <td>凍乾紅蝦</td>
+      <td>甲殼類</td>
+      <td>210.00</td>
+      <td>1</td>
+      <td>210.00</td>
+    </tr>
+    <tr>
       <td>o4</td>
       <td>泰國鱷魚肉粒</td>
       <td>鱷魚</td>
@@ -951,12 +1084,20 @@ header h2 {
       <td>200.00</td>
     </tr>
     <tr>
-      <td>o1</td>
-      <td>凍乾鴨胸</td>
-      <td>鴨</td>
-      <td>176.00</td>
+      <td>p2</td>
+      <td>凍乾豬片</td>
+      <td>豬</td>
+      <td>98.00</td>
+      <td>2</td>
+      <td>196.00</td>
+    </tr>
+    <tr>
+      <td>s8</td>
+      <td>凍乾魷魚</td>
+      <td>甲殼類</td>
+      <td>160.00</td>
       <td>1</td>
-      <td>176.00</td>
+      <td>160.00</td>
     </tr>
     <tr>
       <td>cow6</td>
@@ -973,14 +1114,6 @@ header h2 {
       <td>150.00</td>
       <td>1</td>
       <td>150.00</td>
-    </tr>
-    <tr>
-      <td>cow5</td>
-      <td>牛JJ小根60g</td>
-      <td>牛</td>
-      <td>128.00</td>
-      <td>1</td>
-      <td>128.00</td>
     </tr>
     <tr>
       <td>c3</td>
